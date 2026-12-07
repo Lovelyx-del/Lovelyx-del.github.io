@@ -172,9 +172,14 @@ strong { font-weight: 600; }
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
   padding: 1.5rem;
 }
-.avatar { width: 96px; height: 96px; display: grid; margin-bottom: 1.1rem; }
+.avatar {
+  width: 96px; height: auto; aspect-ratio: 1 / 1; flex: none;
+  display: grid; margin-bottom: 1.1rem;
+}
+/* Cuadrado 1:1 fijo: nunca se estira aunque el contenedor cambie de ancho */
 .avatar img, .avatar-fallback {
-  grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover;
+  grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: 1 / 1;
+  max-width: none; object-fit: cover; object-position: center;
   border-radius: 50%; border: 1px solid var(--line);
 }
 .avatar-fallback {
