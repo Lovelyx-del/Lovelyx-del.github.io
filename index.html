@@ -26,6 +26,8 @@
       <a class="brand" href="#inicio" translate="no">Santiago Cuenca Cabrera</a>
       <ul class="nav-links">
         <li><a href="#sobre-mi">Perfil</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li class="nav-opcional"><a href="#habilidades">Habilidades</a></li>
         <li><a href="#certificaciones">Certificados</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -36,47 +38,49 @@
   <main id="main">
     <!-- ============ INICIO ============ -->
     <section id="inicio" class="hero">
+      <!-- Mismo orden que el CV: foto y datos personales primero -->
       <div class="container hero-grid">
+        <div class="avatar avatar-lg">
+          <!-- Foto: assets/foto-perfil.jpg (cuadrada, ~600 px), la misma del CV. Si falta, se muestran las iniciales. -->
+          <img src="assets/foto-perfil.jpg" alt="Foto de perfil de Santiago Cuenca Cabrera" width="168" height="168" fetchpriority="high"
+               onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="avatar-fallback" hidden aria-hidden="true">SC</span>
+        </div>
+
         <div class="hero-text">
           <p class="eyebrow">Resistencia, Chaco · Argentina</p>
-          <h1>Soporte técnico y atención al cliente, con base en informática y redes.</h1>
-          <p class="hero-lead"><strong>Santiago Cuenca Cabrera</strong></p>
-          <ul class="hero-lead checklist">
-            <li>Técnico en Informática Profesional y Personal.</li>
-            <li>Diagnóstico de problemas de PC y de conexión.</li>
-            <li>Experiencia atendiendo al público, en caja y en stock.</li>
-          </ul>
+          <h1 translate="no">Santiago Cuenca Cabrera</h1>
+          <p class="hero-lead">Soporte técnico y atención al cliente, con base en informática y redes.</p>
+          <dl class="facts facts-row">
+            <div><dt>Busco</dt><dd>Soporte técnico N1 · Atención al cliente</dd></div>
+            <div><dt>Modalidad</dt><dd>Part-time, presencial en Resistencia</dd></div>
+            <div><dt>Formación</dt><dd>Técnico en Informática (E.E.T. N.º 24)</dd></div>
+          </dl>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#contacto">Contactarme</a>
           </div>
         </div>
-
-        <aside class="profile-card" aria-label="Datos rápidos">
-          <div class="avatar">
-            <!-- Foto: guardá tu imagen como assets/foto-perfil.jpg (cuadrada, ~600 px). Si falta, se muestran las iniciales. -->
-            <img src="assets/foto-perfil.jpg" alt="Foto de perfil de Santiago Cuenca Cabrera" width="96" height="96" fetchpriority="high"
-                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-            <span class="avatar-fallback" hidden aria-hidden="true">SC</span>
-          </div>
-          <dl class="facts">
-            <div><dt>Busco</dt><dd>Soporte técnico N1 · Atención al cliente</dd></div>
-            <div><dt>Modalidad</dt><dd>Part-time, presencial en Resistencia</dd></div>
-            <div><dt>Formación</dt><dd>Técnico en Informática Profesional y Personal (E.E.T. N.º 24)</dd></div>
-          </dl>
-        </aside>
       </div>
     </section>
 
-    <!-- ============ PERFIL ============ -->
+    <!-- ============ PERFIL PROFESIONAL ============ -->
     <section id="sobre-mi" class="section">
       <div class="container">
         <header class="section-head">
-          <h2>Perfil</h2>
-          <p class="section-sub">Formación técnica y experiencia con clientes.</p>
+          <h2>Perfil profesional</h2>
+          <p class="section-sub">Formación técnica y trato con clientes.</p>
         </header>
 
         <div class="about-grid">
-          <div class="about-text">
+          <div class="card">
+            <h3>Resumen</h3>
+            <ul class="checklist">
+              <li>Técnico en Informática Profesional y Personal.</li>
+              <li>Diagnóstico de problemas de PC y de conexión.</li>
+              <li>Experiencia atendiendo al público, en caja y en stock.</li>
+            </ul>
+          </div>
+          <div class="card">
             <h3>Técnico en Informática Profesional y Personal</h3>
             <p>Orientación técnica de 6 años de la <strong>E.E.T. N.º 24 “Simón de Iriondo”</strong>:</p>
             <ul class="checklist">
@@ -84,37 +88,52 @@
               <li>Diagnóstico y resolución de problemas informáticos.</li>
               <li>Asesoramiento a clientes sobre productos y servicios de informática.</li>
             </ul>
-
-            <h3>Experiencia</h3>
-            <div class="job">
-              <div class="job-head">
-                <strong>Atención al público, caja y stock</strong>
-                <span class="tag">Mayo a julio 2026 · part-time</span>
-              </div>
-              <p class="job-place">Librería LibreMax, Resistencia</p>
-              <ul class="checklist">
-                <li>Atención de consultas, cobro en caja y control de stock.</li>
-                <li>Digitalización del catálogo de productos (~400 artículos).</li>
-                <li>Colaboración con las redes sociales del comercio.</li>
-              </ul>
-            </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <aside class="card" aria-labelledby="titulo-hab">
-            <h3 id="titulo-hab">Habilidades</h3>
-            <ul class="chips">
-              <li>Soporte técnico N1</li>
-              <li>Diagnóstico de PC</li>
-              <li>Conectividad y redes</li>
-              <li>TCP/IP · Direccionamiento</li>
-              <li>Atención al cliente</li>
-              <li>Caja y stock</li>
-              <li>Google Workspace</li>
-              <li>Excel</li>
-              <li>IoT · Raspberry Pi</li>
-              <li>Trabajo en equipo</li>
-            </ul>
-          </aside>
+    <!-- ============ EXPERIENCIA LABORAL ============ -->
+    <section id="experiencia" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Experiencia laboral</h2>
+        </header>
+
+        <article class="card job-card">
+          <div class="job-head">
+            <h3>Atención al público, caja y stock</h3>
+            <span class="tag">Mayo a julio 2026 · part-time</span>
+          </div>
+          <p class="job-place">Librería LibreMax, Resistencia</p>
+          <ul class="checklist">
+            <li>Atención de consultas, cobro en caja y control de stock.</li>
+            <li>Digitalización del catálogo de productos (~400 artículos).</li>
+            <li>Colaboración con las redes sociales del comercio.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section id="habilidades" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Habilidades</h2>
+        </header>
+        <div>
+          <ul class="chips">
+            <li>Soporte técnico N1</li>
+            <li>Diagnóstico de PC</li>
+            <li>Conectividad y redes</li>
+            <li>TCP/IP · Direccionamiento</li>
+            <li>Atención al cliente</li>
+            <li>Caja y stock</li>
+            <li>Google Workspace</li>
+            <li>Excel</li>
+            <li>IoT · Raspberry Pi</li>
+            <li>Trabajo en equipo</li>
+          </ul>
         </div>
       </div>
     </section>

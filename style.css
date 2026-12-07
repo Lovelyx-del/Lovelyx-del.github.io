@@ -157,8 +157,8 @@ strong { font-weight: 600; }
 
 /* ---------- Inicio ---------- */
 .hero { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--line); }
-/* Dos columnas iguales: el texto y la tarjeta ocupan lo mismo y el bloque queda parejo */
-.hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: center; }
+/* Foto a la izquierda y datos a la derecha; en celular la foto queda arriba (mismo orden que el CV) */
+.hero-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; align-items: center; }
 
 .eyebrow {
   font-size: var(--text-label); font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
@@ -169,10 +169,6 @@ strong { font-weight: 600; }
 .hero-lead strong { color: var(--ink); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
-.profile-card {
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
-  padding: 1.5rem;
-}
 .avatar {
   width: 96px; height: auto; aspect-ratio: 1 / 1; flex: none;
   display: grid; margin-bottom: 1.1rem;
@@ -183,6 +179,8 @@ strong { font-weight: 600; }
   max-width: none; object-fit: cover; object-position: center;
   border-radius: 50%; border: 1px solid var(--line);
 }
+.avatar-lg { width: 168px; margin-bottom: 0; }
+.avatar-lg .avatar-fallback { font-size: 3rem; }
 .avatar-fallback {
   display: grid; place-items: center;
   background: var(--accent-tint); color: var(--accent);
@@ -193,6 +191,9 @@ strong { font-weight: 600; }
 .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
 .facts dt { font-size: var(--text-label); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
 .facts dd { margin: 0; font-size: var(--text-small); }
+/* Datos del hero en fila: tres columnas iguales separadas por una línea */
+.facts-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; max-width: 46rem; }
+.facts-row div { padding: 0 0 0 .9rem; border-bottom: 0; border-left: 2px solid var(--line); }
 
 /* ---------- Secciones ---------- */
 .section { padding: 4rem 0; }
@@ -212,7 +213,7 @@ strong { font-weight: 600; }
 .status-warn { background: var(--warn-tint); color: var(--warn); border-color: transparent; }
 
 /* ---------- Perfil ---------- */
-.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
 .about-text h3 { font-size: var(--text-title); margin-bottom: .6rem; }
 .about-text h3:not(:first-child) { margin-top: 2rem; }
 .about-text p { max-width: 66ch; }
@@ -226,7 +227,9 @@ strong { font-weight: 600; }
 }
 
 .job { border-left: 2px solid var(--line); padding-left: 1rem; }
-.job-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.job-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; }
+.job-head h3 { font-size: 1.05rem; margin: 0; }
+.job-card .checklist { margin-bottom: 0; }
 .job-place { color: var(--ink-2); font-size: var(--text-small); margin: .15rem 0 .6rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
@@ -347,14 +350,18 @@ dialog::backdrop { background: oklch(23% 0.02 250 / .45); }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero { padding: 3rem 0; }
-  .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .avatar-lg { width: 128px; }
   .project-grid { grid-template-columns: 1fr; }
   .carousel > .cert { flex-basis: calc((100% - .9rem) / 2); }
 }
 @media (max-width: 600px) {
   .brand { display: none; }
   .nav { justify-content: center; }
-  .nav-links a { padding: 0 .55rem; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 0 .3rem; font-size: .8125rem; }
+  .nav-opcional { display: none; }   /* 5 enlaces entran en 375 px; Habilidades sigue a un scroll */
+  .facts-row { grid-template-columns: 1fr; gap: .75rem; }
   .section { padding: 3rem 0; }
   .badge, .file-icon { width: 48px; height: 48px; }
   .carousel > .cert { flex-basis: 86%; }
